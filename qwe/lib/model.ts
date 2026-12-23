@@ -58,7 +58,7 @@ export type SiteBlock = {
   category: string;
   hidden?: boolean;
   custom?: boolean;
-  customBlock?: { html: string; css: string };
+  customBlock?: { html: string; css: string; script?: string };
   content: BlockContent;
   styles: LayoutStyle;
   responsive: { tablet?: Partial<LayoutStyle>; mobile?: Partial<LayoutStyle> };
@@ -69,6 +69,12 @@ export type ChromeBlockDefinition = {
   name: string;
   html: string;
   css: string;
+  script?: string;
+  category?: string;
+  sourceUrl?: string;
+  previewImage?: string;
+  designPrompt?: string;
+  fields?: { ru: Record<string, string>; uz: Record<string, string> };
   createdAt: string;
 };
 

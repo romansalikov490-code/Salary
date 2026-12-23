@@ -12,8 +12,9 @@ function styleText(style: LayoutStyle) {
 
 function makeInner(block: SiteBlock, locale: Locale) {
   if (block.customBlock) {
-    const document = `<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;font:16px Arial,sans-serif}${block.customBlock.css}</style></head><body>${block.customBlock.html}</body></html>`;
-    return `<iframe class="chrome-frame" title="${escapeAttribute(block.name)}" sandbox="" srcdoc="${escapeAttribute(document)}"></iframe>`;
+    const script = block.customBlock.script ? `<script>${block.customBlock.script.replace(/<\/script/gi, '<\\/script')}</script>` : '';
+    const document = `<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;font:16px Arial,sans-serif}${block.customBlock.css}</style></head><body>${block.customBlock.html}${script}</body></html>`;
+    return `<iframe class="chrome-frame" title="${escapeAttribute(block.name)}" sandbox="allow-scripts" srcdoc="${escapeAttribute(document)}"></iframe>`;
   }
   const title = escapeHtml(block.content.title[locale]);
   const body = escapeHtml(block.content.body[locale]);
